@@ -1,17 +1,29 @@
-function next(id){
-document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
+
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
 }
 function checkWord(){
-const a=document.getElementById('ans').value.toLowerCase();
-if(a==='beautiful'){next('p3');}
-else{document.getElementById('msg').innerText='Try again 😊';}
+let v=document.getElementById("word").value.toLowerCase();
+if(v==="beautiful"){show("page4");}
+else{document.getElementById("hint").innerHTML="Almost 😊";}
 }
-function finale(){next('final');}
-function yesClicked(){
-document.getElementById('result').innerHTML='<h1>🎉❤️ Yay! This made Ajinkya very happy ❤️🎉</h1>';
-for(let i=0;i<60;i++){let h=document.createElement('div');h.innerHTML='❤️';h.style.position='fixed';h.style.left=Math.random()*100+'vw';h.style.top='-20px';h.style.fontSize='30px';document.body.appendChild(h);let y=0;let t=setInterval(()=>{y+=5;h.style.top=y+'px';if(y>window.innerHeight){clearInterval(t);h.remove();}},30);}
+function celebrate(){
+let result=document.getElementById("result");
+result.innerHTML="<h1>🎉 Mission Complete 🎉</h1><h2>Ajinkya is smiling right now ❤️</h2>";
+for(let i=0;i<120;i++){
+let h=document.createElement("div");
+h.innerHTML=Math.random()>0.5?"❤️":"✨";
+h.style.position="fixed";
+h.style.left=Math.random()*100+"vw";
+h.style.top="-20px";
+h.style.fontSize=(20+Math.random()*20)+"px";
+document.body.appendChild(h);
+let y=0;
+let t=setInterval(()=>{
+y+=5;
+h.style.top=y+"px";
+if(y>window.innerHeight){clearInterval(t);h.remove();}
+},25);
 }
-function maybe(){
-alert('Take your time. The answer matters less than your happiness. 😊');
 }

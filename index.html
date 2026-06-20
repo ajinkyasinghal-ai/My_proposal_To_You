@@ -2,51 +2,56 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Secret Mission for Vishakha</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Vishakha ❤️</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
-<section class="screen active" id="intro">
-<h1>🎮 Secret Mission</h1>
-<p>Hi Vishakha, you have been selected for a very important mission.</p>
-<p>Complete all 3 challenges to unlock a secret.</p>
-<button onclick="next('p1')">Start Mission</button>
-</section>
+<div class="stars"></div>
 
-<section class="screen" id="p1">
-<h2>Level 1</h2>
-<p>Which quality is most important in a good human being?</p>
-<button onclick="next('p2')">Kindness ❤️</button>
-</section>
+<div class="card page active" id="page1">
+<h1>✨ Secret Mission, Vishakha ✨</h1>
+<p>You have unlocked a mysterious challenge.</p>
+<p>Complete 3 levels to discover a hidden secret.</p>
+<button onclick="show('page2')">Start Adventure ❤️</button>
+</div>
 
-<section class="screen" id="p2">
-<h2>Level 2</h2>
-<p>Unscramble this word:</p>
+<div class="card page" id="page2">
+<h2>Level 1 - Heart Quiz</h2>
+<p>Which quality makes someone truly special?</p>
+<button onclick="show('page3')">Kindness 💖</button>
+</div>
+
+<div class="card page" id="page3">
+<h2>Level 2 - Decode the Clue</h2>
+<p>Unscramble:</p>
 <h1>UBEAITFUL</h1>
-<input id="ans" placeholder="Type answer">
-<button onclick="checkWord()">Submit</button>
-<p id="msg"></p>
-</section>
+<input id="word" placeholder="Type answer">
+<button onclick="checkWord()">Unlock</button>
+<p id="hint"></p>
+</div>
 
-<section class="screen" id="p3">
-<h2>Level 3</h2>
-<p>You've known Ajinkya for...</p>
-<button onclick="finale()">10 Months ✨</button>
-</section>
+<div class="card page" id="page4">
+<h2>Level 3 - Final Key</h2>
+<p>How long have Ajinkya and Vishakha known each other?</p>
+<button onclick="show('page5')">10 Months ✨</button>
+</div>
 
-<section class="screen" id="final">
-<h1>❤️ Mission Complete ❤️</h1>
-<p>Vishakha,</p>
-<p>Over the last 10 months, I've come to admire how beautiful, considerate, and genuinely kind you are.</p>
-<p>You make conversations easier, days brighter, and moments more meaningful.</p>
-<p>So there is one final question...</p>
-<h2>Will you be my girlfriend?</h2>
-<button onclick="yesClicked()">YES 💖</button>
-<button onclick="maybe()">Need a Moment 😊</button>
+<div class="card page" id="page5">
+<h1>💌 A Message For Vishakha</h1>
+<p>Over the last 10 months, I've discovered a woman who is beautiful, considerate, and genuinely kind.</p>
+<p>You make conversations effortless, smiles more frequent, and ordinary days feel special.</p>
+<p>And somewhere along the way, I realized something...</p>
+<button onclick="show('page6')">Read The Secret ❤️</button>
+</div>
+
+<div class="card page" id="page6">
+<h1 class="glow">❤️ Vishakha ❤️</h1>
+<p>Every level led to this question.</p>
+<h2>Will You Be My Girlfriend?</h2>
+<button class="yes" onclick="celebrate()">YES 💍❤️</button>
+<button class="maybe" onclick="alert('Take all the time you need 😊')">Need A Moment 😊</button>
 <div id="result"></div>
-</section>
 </div>
 
 <audio autoplay loop controls>
